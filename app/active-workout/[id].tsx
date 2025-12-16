@@ -9,6 +9,7 @@ import {
   StyleSheet,
   View,
 } from "react-native";
+import { Image } from "expo-image";
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
@@ -22,6 +23,7 @@ import { ThemedView } from "@/components/themed-view";
 import { IconSymbol } from "@/components/ui/icon-symbol";
 import { BorderRadius, CategoryColors, Colors, Spacing } from "@/constants/theme";
 import { Exercise, getWorkoutById } from "@/data/workouts";
+import { getExerciseImage } from "@/data/exercise-images";
 import { useColorScheme } from "@/hooks/use-color-scheme";
 import { useProgress } from "@/hooks/use-progress";
 
@@ -317,6 +319,17 @@ export default function ActiveWorkoutScreen() {
           {phase === "rest" ? "休憩" : currentExercise.nameJa}
         </ThemedText>
 
+        {/* Exercise illustration */}
+        {phase === "exercise" && (
+          <View style={styles.exerciseImageContainer}>
+            <Image
+              source={getExerciseImage(currentExercise.id)}
+              style={styles.exerciseImage}
+              contentFit="contain"
+            />
+          </View>
+        )}
+
         {/* Timer or Rep counter */}
         {isTimeBased ? (
           <View style={styles.timerContainer}>
@@ -501,8 +514,19 @@ const styles = StyleSheet.create({
     fontSize: 28,
     fontWeight: "bold",
     textAlign: "center",
-    marginBottom: Spacing.lg,
+    marginBottom: Spacing.sm,
     lineHeight: 36,
+  },
+  exerciseImageContainer: {
+    width: 160,
+    height: 160,
+    marginBottom: Spacing.md,
+    borderRadius: BorderRadius.lg,
+    overflow: "hidden",
+  },
+  exerciseImage: {
+    width: "100%",
+    height: "100%",
   },
   timerContainer: {
     position: "relative",

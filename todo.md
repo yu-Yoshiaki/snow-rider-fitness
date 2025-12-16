@@ -36,3 +36,9 @@
 - [x] Generate custom app icon
 - [x] Update splash screen
 - [x] Update favicon
+
+## Exercise Illustrations
+- [x] Generate exercise illustration images
+- [x] Add images to workout data structure
+- [x] Display images in workout detail screen
+- [x] Display images in active workout screen

@@ -7,6 +7,7 @@ import {
   StyleSheet,
   View,
 } from "react-native";
+import { Image } from "expo-image";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { ThemedText } from "@/components/themed-text";
@@ -18,6 +19,7 @@ import {
   DifficultyLabels,
   getWorkoutById,
 } from "@/data/workouts";
+import { getExerciseImage } from "@/data/exercise-images";
 import { useColorScheme } from "@/hooks/use-color-scheme";
 
 export default function WorkoutDetailScreen() {
@@ -171,9 +173,11 @@ export default function WorkoutDetailScreen() {
                 key={exercise.id}
                 style={[styles.exerciseCard, { backgroundColor: colors.surface }]}
               >
-                <View style={[styles.exerciseNumber, { backgroundColor: categoryColor }]}>
-                  <ThemedText style={styles.exerciseNumberText}>{index + 1}</ThemedText>
-                </View>
+                <Image
+                  source={getExerciseImage(exercise.id)}
+                  style={styles.exerciseImage}
+                  contentFit="cover"
+                />
                 <View style={styles.exerciseContent}>
                   <ThemedText style={styles.exerciseName}>{exercise.nameJa}</ThemedText>
                   <ThemedText style={[styles.exerciseDetail, { color: colors.textSecondary }]}>
@@ -363,6 +367,11 @@ const styles = StyleSheet.create({
     borderRadius: BorderRadius.md,
     marginBottom: Spacing.sm,
     gap: Spacing.md,
+  },
+  exerciseImage: {
+    width: 56,
+    height: 56,
+    borderRadius: BorderRadius.sm,
   },
   exerciseNumber: {
     width: 32,
