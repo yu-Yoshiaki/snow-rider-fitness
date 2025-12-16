@@ -1,41 +1,70 @@
 /**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
+ * Snow Rider Fitness - Theme Configuration
+ * スノーボーダー向け筋トレアプリのカラーテーマ
  */
 
 import { Platform } from "react-native";
 
-const tintColorLight = "#0a7ea4";
-const tintColorDark = "#fff";
+// Primary brand colors
+const iceBlue = "#00D4FF";
+const deepBlue = "#0099CC";
 
 export const Colors = {
   light: {
-    text: "#11181C",
-    background: "#fff",
-    tint: tintColorLight,
-    icon: "#687076",
-    tabIconDefault: "#687076",
-    tabIconSelected: tintColorLight,
+    text: "#1A1A2E",
+    textSecondary: "#5A6B7D",
+    background: "#F8FAFC",
+    surface: "#FFFFFF",
+    surfaceElevated: "#E8EEF2",
+    tint: iceBlue,
+    tintDark: deepBlue,
+    icon: "#5A6B7D",
+    tabIconDefault: "#8B9CAF",
+    tabIconSelected: iceBlue,
+    border: "#E0E7EE",
+    success: "#00C853",
+    warning: "#FF9500",
+    error: "#FF3B30",
+    cardBackground: "#FFFFFF",
   },
   dark: {
-    text: "#ECEDEE",
-    background: "#151718",
-    tint: tintColorDark,
-    icon: "#9BA1A6",
-    tabIconDefault: "#9BA1A6",
-    tabIconSelected: tintColorDark,
+    text: "#FFFFFF",
+    textSecondary: "#8B9CAF",
+    background: "#0D1B2A",
+    surface: "#1B2838",
+    surfaceElevated: "#243447",
+    tint: iceBlue,
+    tintDark: deepBlue,
+    icon: "#8B9CAF",
+    tabIconDefault: "#5A6B7D",
+    tabIconSelected: iceBlue,
+    border: "#2D3E50",
+    success: "#00C853",
+    warning: "#FF9500",
+    error: "#FF3B30",
+    cardBackground: "#1B2838",
   },
+};
+
+// Category colors for workouts
+export const CategoryColors = {
+  core: "#00D4FF",    // Ice Blue - 体幹
+  hip: "#FF6B35",     // Orange - 腰
+  legs: "#00C853",    // Green - 足
+};
+
+// Difficulty colors
+export const DifficultyColors = {
+  easy: "#00C853",
+  medium: "#FF9500",
+  hard: "#FF3B30",
 };
 
 export const Fonts = Platform.select({
   ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
     sans: "system-ui",
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
     serif: "ui-serif",
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
     rounded: "ui-rounded",
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
     mono: "ui-monospace",
   },
   default: {
@@ -51,3 +80,22 @@ export const Fonts = Platform.select({
     mono: "SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace",
   },
 });
+
+// Spacing constants
+export const Spacing = {
+  xs: 4,
+  sm: 8,
+  md: 16,
+  lg: 24,
+  xl: 32,
+  xxl: 48,
+};
+
+// Border radius constants
+export const BorderRadius = {
+  sm: 8,
+  md: 12,
+  lg: 16,
+  xl: 24,
+  full: 9999,
+};

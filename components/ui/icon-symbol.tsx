@@ -9,21 +9,45 @@ type IconMapping = Record<SymbolViewProps["name"], ComponentProps<typeof Materia
 type IconSymbolName = keyof typeof MAPPING;
 
 /**
- * Add your SF Symbols to Material Icons mappings here.
- * - see Material Icons in the [Icons Directory](https://icons.expo.fyi).
- * - see SF Symbols in the [SF Symbols](https://developer.apple.com/sf-symbols/) app.
+ * SF Symbols to Material Icons mappings for Snow Rider Fitness app
  */
 const MAPPING = {
+  // Tab bar icons
   "house.fill": "home",
-  "paperplane.fill": "send",
+  "dumbbell.fill": "fitness-center",
+  "chart.bar.fill": "bar-chart",
+  "gearshape.fill": "settings",
+  // Navigation icons
   "chevron.left.forwardslash.chevron.right": "code",
   "chevron.right": "chevron-right",
+  "chevron.left": "chevron-left",
+  // Action icons
+  "play.fill": "play-arrow",
+  "pause.fill": "pause",
+  "stop.fill": "stop",
+  "arrow.clockwise": "refresh",
+  "checkmark.circle.fill": "check-circle",
+  "xmark.circle.fill": "cancel",
+  // Workout icons
+  "flame.fill": "local-fire-department",
+  "timer": "timer",
+  "bolt.fill": "bolt",
+  "heart.fill": "favorite",
+  "star.fill": "star",
+  // Category icons
+  "figure.core.training": "accessibility",
+  "figure.strengthtraining.traditional": "fitness-center",
+  "figure.run": "directions-run",
+  // Misc icons
+  "info.circle.fill": "info",
+  "paperplane.fill": "send",
+  "plus": "add",
+  "minus": "remove",
+  "trash.fill": "delete",
 } as IconMapping;
 
 /**
  * An icon component that uses native SF Symbols on iOS, and Material Icons on Android and web.
- * This ensures a consistent look across platforms, and optimal resource usage.
- * Icon `name`s are based on SF Symbols and require manual mapping to Material Icons.
  */
 export function IconSymbol({
   name,
